@@ -150,6 +150,27 @@ geral fica com as outras): 2 plantões de 12 h e 1 folga, 2 turnos, 3 pessoas po
 da EC 141, então entra com risco **Fora da lei**: aparece em todas as tabelas, gráficos e no painel do departamento, mas
 nunca na sugerida.
 
+### 6x2 de 8 h e 4x3 de 12 h (só para comparar, 08/12/2026)
+
+Também em `analise.CENARIOS_DEP` (grades em `modelo_6x2` e `modelo_4x3_12`), em todas as tabelas, matrizes e gráficos:
+
+- **6x2, 3 turnos de 8 h**, nos horários de hoje: 4 turmas por turno, 4 pessoas por posto 24 h (+31 na oficina com ela
+  em todos). Dá 41h08 por semana em média (47 h na semana de 6 dias) e **1,75 folga por semana**, abaixo das 2 da EC 141:
+  risco **Fora da lei**, nunca na sugerida.
+- **4x3, 2 turnos de 12 h com 2 h de intervalo** (07:00–19:00 e 19:00–07:00): 4 plantões de 10 h e 3 folgas fixas, 40 h
+  por semana compensadas (CLT art. 59). A e C trabalham de segunda a quinta, B e D de quinta a domingo (a quinta tem
+  as duas turmas); B e D nunca folgam no domingo. 3,5 pessoas por posto 24 h. Risco **alto**, como as outras de 12 h.
+
+A referência ("As escalas") tem ainda a **6x2 com troca de turno** (A → B → C, 6 dias em cada turno e 2 de folga,
+ciclo de 24 dias; `TROCA_6X2` no template, só o cartão, a gente é a mesma da 6x2). O descanso entre os blocos é de
+71h40 de A para B e de B para C, mas só **47h40 de C para A** (a noite acaba às 07:20 do 1º dia de folga e o A começa
+às 07:00 do 3º). Duas folgas de 24 h mais as 11 h entre jornadas pedem 59 h (CLT arts. 66 e 67, Súmula 110 do TST):
+faltam 11h20, pagas como extra, ou a volta para o A precisa de 3 dias de folga (ciclo de 25 dias, 1,96 folga por
+semana, ainda abaixo das 2 da EC 141).
+
+Com 8 escalas as tabelas da frota ficam mais largas que a tela de 1366 px (rolam para o lado); na impressão o
+"sem ativ." desce para baixo do número e todas cabem na folha.
+
 ### 5x2 com folga desencontrada
 
 A apresentação mostra a 5x2 com **folga separada** (`analise.modelo_5x2_desenc`): as 2 folgas da semana ficam 3 ou 4

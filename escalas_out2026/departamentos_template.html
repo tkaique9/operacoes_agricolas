@@ -586,6 +586,10 @@ html.imprimindo .chip { padding: 5px 11px; min-width: 108px; }
 html.imprimindo .chip .v { font-size: 19px; }
 html.imprimindo .card { padding: 8px 10px; }
 html.imprimindo table.tb td, html.imprimindo table.qd td, html.imprimindo table.mx td { height: auto; padding-top: 2px; padding-bottom: 2px; }
+/* 08/12/2026: com 8 escalas as tabelas da frota passavam da folha; no papel o "sem ativ." desce para baixo do número */
+html.imprimindo table.qd td.qv { white-space: normal; }
+html.imprimindo table.qd td.qv small.sa { display: block; margin-left: 0; }
+html.imprimindo table.qd th, html.imprimindo table.qd td { padding-left: 5px; padding-right: 5px; }
 html.imprimindo button.cel { line-height: 1; }
 html.imprimindo .leg { margin-top: 5px; font-size: 13.5px; }
 html.imprimindo .maxb, html.imprimindo .maxbar, html.imprimindo .tela { display: none !important; }
@@ -658,7 +662,7 @@ body.maxi-on .deck { z-index: 150; }
         <button type="button" class="btn" id="bHoje">Voltar ao inicial</button>
       </div>
       <div class="rolo"><table class="tb mx" id="tab"></table></div>
-      <div class="leg"><span><i style="background:var(--ok)"></i>fecha sem contratar</span><span><i style="background:var(--med)"></i>contratar 1 ou 2</span><span><i style="background:var(--bad)"></i>contratar 3 ou mais</span><span><b style="color:var(--red)">4x2 de 12 h</b>: risco alto (CLT urbano, noite com hora reduzida) · <b style="color:var(--red)">2x1 de 12 h</b>: fora da lei (51h20 por semana), só para comparar</span><span><b style="color:var(--gold)">★</b> sugerida · contorno azul: escolhida</span></div>
+      <div class="leg"><span><i style="background:var(--ok)"></i>fecha sem contratar</span><span><i style="background:var(--med)"></i>contratar 1 ou 2</span><span><i style="background:var(--bad)"></i>contratar 3 ou mais</span><span><b style="color:var(--red)">4x2, 2x1 e 4x3 de 12 h</b>: risco alto (CLT urbano, noite com hora reduzida) · <b style="color:var(--red)">6x2</b>: fora da lei (1,75 folga por semana), só para comparar</span><span><b style="color:var(--gold)">★</b> sugerida · contorno azul: escolhida</span></div>
     </div>
   </article>
 
@@ -701,7 +705,7 @@ body.maxi-on .deck { z-index: 150; }
         <button type="button" class="btn" id="bHojeOp">Voltar ao inicial</button>
       </div>
       <div class="rolo"><table class="tb mx" id="tabOm"></table></div>
-      <div class="leg"><span><i style="background:var(--ok)"></i>fecha sem contratar</span><span><i style="background:var(--med)"></i>contratar 1 ou 2</span><span><i style="background:var(--bad)"></i>contratar 3 ou mais</span><span><b style="color:var(--red)">4x2 de 12 h</b>: risco alto (CLT urbano, noite com hora reduzida) · <b style="color:var(--red)">2x1 de 12 h</b>: fora da lei (51h20 por semana), só para comparar</span><span><b style="color:var(--gold)">★</b> sugerida · contorno azul: escolhida</span></div>
+      <div class="leg"><span><i style="background:var(--ok)"></i>fecha sem contratar</span><span><i style="background:var(--med)"></i>contratar 1 ou 2</span><span><i style="background:var(--bad)"></i>contratar 3 ou mais</span><span><b style="color:var(--red)">4x2, 2x1 e 4x3 de 12 h</b>: risco alto (CLT urbano, noite com hora reduzida) · <b style="color:var(--red)">6x2</b>: fora da lei (1,75 folga por semana), só para comparar</span><span><b style="color:var(--gold)">★</b> sugerida · contorno azul: escolhida</span></div>
     </div>
   </article>
 
@@ -919,7 +923,7 @@ function totaisOp(escolha) {
   const N = Math.ceil(need - 1e-9), H = Math.ceil(hoje - 1e-9);
   return { contr: Math.max(0, N - H), sobra: Math.max(0, H - N), need: N, hoje: H, risco };
 }
-const COR = { "5x2": "#12224A", "4x2": "#5D78B4", "12x36": "#C9A227", "3x3": "#8A6D14", "4x2_12": "#C0392B", "2x1_12": "#6B1F3A" };
+const COR = { "5x2": "#12224A", "4x2": "#5D78B4", "12x36": "#C9A227", "3x3": "#8A6D14", "4x2_12": "#C0392B", "2x1_12": "#6B1F3A", "6x2": "#2F7F8A", "4x3_12": "#B85C1E" };
 const DIA = D.dia.filter(x => !x.parte).reduce((a, x) => a + x.n, 0);
 const HOJE = D.deps.reduce((a, d) => a + d.n, 0) + D.dia.filter(x => !x.parte).reduce((a, x) => a + x.n, 0);
 const classe = c => c <= 0 ? "ok" : c <= 2 ? "med" : "bad";
@@ -1190,7 +1194,7 @@ function slidesArea(a) {
         <button type="button" class="btn" id="${a.k}Hoje">Voltar ao inicial</button>
       </div>
       <div class="rolo"><table class="tb mx" id="${a.k}Matriz"></table></div>
-      <div class="leg"><span><i style="background:var(--ok)"></i>fecha sem contratar</span><span><i style="background:var(--med)"></i>contratar 1 ou 2</span><span><i style="background:var(--bad)"></i>contratar 3 ou mais</span><span><b style="color:var(--red)">4x2 de 12 h</b>: risco alto (CLT urbano, noite com hora reduzida) · <b style="color:var(--red)">2x1 de 12 h</b>: fora da lei (51h20 por semana), só para comparar</span><span><b style="color:var(--gold)">★</b> sugerida · contorno azul: escolhida</span></div>
+      <div class="leg"><span><i style="background:var(--ok)"></i>fecha sem contratar</span><span><i style="background:var(--med)"></i>contratar 1 ou 2</span><span><i style="background:var(--bad)"></i>contratar 3 ou mais</span><span><b style="color:var(--red)">4x2, 2x1 e 4x3 de 12 h</b>: risco alto (CLT urbano, noite com hora reduzida) · <b style="color:var(--red)">6x2</b>: fora da lei (1,75 folga por semana), só para comparar</span><span><b style="color:var(--gold)">★</b> sugerida · contorno azul: escolhida</span></div>
     </div>
   </article>`;
 }
@@ -1363,17 +1367,28 @@ const HOJE_ESC = [
     grade: [Array.from({ length: 14 }, (_, d) => d % 7 === 6 ? "F" : "T")], rotulos: ["Todos"], domTxt: "todos",
     nota: "Escala de hoje de dia e no ADM com sábado: segunda a sábado e folga no domingo. Não roda 24 h, então não entra na comparação por equipamento, que é só sobre a 5x1. A EC 141 acaba com a 6x1 em 15/12/2026." },
 ];
+// 6x2 com troca de turno (pedido de 08/12/2026): só para comparar, não entra na simulação; a gente é a mesma da 6x2
+// (4 turmas). Cada turma faz 6 dias no A, 2 de folga, 6 no B, 2 de folga, 6 no C, 2 de folga: ciclo de 24 dias,
+// grade de 24 semanas para os domingos. Na grade, A, B e C são os dias de trabalho em cada turno
+const TROCA_6X2 = (() => {
+  const ciclo = [..."AAAAAAFFBBBBBBFFCCCCCCFF"];
+  return { id: "6x2", nome: "6x2 · troca de turno A → B → C", turnos: 3, trab: 6, ciclo: 8, h_sem: (7 + 50 / 60) * 7 * 6 / 8, he_sem: 0, folgas_sem: 7 * 2 / 8,
+    risco: "Fora da lei", horario: "A 07:00–15:20 · B 15:00–23:20 · C 23:00–07:20: 6 dias em cada turno e 2 de folga",
+    troca: "A→B e B→C 71h40 · C→A 47h40",
+    grade: [0, 1, 2, 3].map(t => Array.from({ length: 168 }, (_, d) => ciclo[(d + 6 * t) % 24])), rotulos: [1, 2, 3, 4].map(n => `Turma ${n}`),
+    nota: "De A para B e de B para C o descanso é de 71h40. De C para A são só 47h40: a noite acaba às 07:20 do 1º dia de folga e o A começa às 07:00 do 3º. Duas folgas de 24 h mais as 11 h entre jornadas pedem 59 h (CLT arts. 66 e 67, Súmula 110 do TST): faltam 11h20, pagas como hora extra, ou a volta para o A precisa de 3 dias de folga (ciclo de 25 dias, 1,96 folga por semana). Com 2 ou 3 dias, fica abaixo das 2 folgas por semana da EC 141. Mesma gente da 6x2: 4 por posto 24 h." };
+})();
 // domingos de folga, semanas do ciclo e maior sequência de trabalho de uma grade (como o checar_grade do analise.py)
 function resumoGrade(g) {
-  const seq = Math.max(...g.map(l => { let m = 0, s = 0; [...l, ...l].forEach(x => { s = x === "T" ? s + 1 : 0; m = Math.max(m, s); }); return m; }));
+  const seq = Math.max(...g.map(l => { let m = 0, s = 0; [...l, ...l].forEach(x => { s = x !== "F" ? s + 1 : 0; m = Math.max(m, s); }); return m; }));
   return { grade: g, sem: g[0].length / 7, seq, dom: Math.max(...g.map(l => l.filter((x, i) => i % 7 === 6 && x === "F").length)) };
 }
 function escalas() {
   const base = PPP(H5X1);
   const carta = (e, hoje) => {
-    const v = hoje ? resumoGrade(e.grade) : gr(e), g = v.grade, DS = "STQQSSD", pp = (PPP(e) / base - 1) * 100;
+    const v = hoje || e.troca ? resumoGrade(e.grade) : gr(e), g = v.grade, DS = "STQQSSD", pp = (PPP(e) / base - 1) * 100;
     let mini = `<table class="mini"><tr><td class="lab"></td>${Array.from({ length: 14 }, (_, i) => `<th class="${i % 7 === 6 ? "d" : ""}">${DS[i % 7]}</th>`).join("")}</tr>`;
-    g.forEach((l, i) => { mini += `<tr><td class="lab">${esc(e.rotulos[i].replace("Turma ", ""))}</td>${l.slice(0, 14).map((v, k) => `<td class="${v === "F" ? "F" + (k % 7 === 6 ? " d" : "") : ""}"></td>`).join("")}</tr>`; });
+    g.forEach((l, i) => { mini += `<tr><td class="lab">${esc(e.rotulos[i].replace("Turma ", ""))}</td>${l.slice(0, 14).map((v, k) => `<td class="${v === "F" ? "F" + (k % 7 === 6 ? " d" : "") : ""}">${v !== "F" && v !== "T" ? v : ""}</td>`).join("")}</tr>`; });
     mini += "</table>";
     // quanto muda a quantidade de pessoas por equipamento (24 h) sobre a 5x1 de hoje
     const p5 = e.semEq ? "" : e.id === "5x1" ? `<div class="p5">base: ${f1(base)} pessoas por equipamento</div>`
@@ -1383,10 +1398,10 @@ function escalas() {
       : `<div class="big tres"><div><b>${f1(PPP(e))}</b><span>pessoas por<br>equipamento 24 h</span></div><div><b class="${totais(() => e.id).contr > 0 ? "pos" : ""}">${sinal(totais(() => e.id).contr)}</b><span>oficina<br>em todos</span></div><div><b class="${totaisOp(() => e.id).contr > 0 ? "pos" : ""}">${sinal(totaisOp(() => e.id).contr - totaisOp(() => e.id).sobra)}</b><span>frota<br>líquido</span></div></div>`;
     return `<div class="esc${hoje ? " hoje" : e.risco === "Alto" || e.risco === "Fora da lei" ? " nserve" : ""}"><div><h4>${esc(e.nome)}</h4>${hoje ? '<span class="pill Hoje">Hoje</span>' : pill(e.risco)}</div><div class="hr">${esc(e.horario)}</div>${!hoje && e.folgas ? togFolga() : ""}
       ${big}${p5}
-      <dl><dt>Horas por semana</dt><dd>${hm(e.h_sem - e.he_sem)}${e.he_sem ? " + " + hm(e.he_sem) : ""}</dd><dt>Folgas por semana</dt><dd>${fmt(e.folgas_sem, 2)}${e.folgas ? (S.folga === "separada" ? " separadas" : " juntas") : ""}</dd><dt>Domingos de folga</dt><dd>${e.domTxt || `${v.dom} a cada ${v.sem} sem.`}</dd><dt>Máx. dias seguidos</dt><dd>${v.seq}</dd><dt>Turmas</dt><dd>${g.length}</dd></dl>
+      <dl><dt>Horas por semana</dt><dd>${hm(e.h_sem - e.he_sem)}${e.he_sem ? " + " + hm(e.he_sem) : ""}</dd><dt>Folgas por semana</dt><dd>${fmt(e.folgas_sem, 2)}${e.folgas ? (S.folga === "separada" ? " separadas" : " juntas") : ""}</dd><dt>Domingos de folga</dt><dd>${e.domTxt || `${v.dom} a cada ${v.sem} sem.`}</dd><dt>Máx. dias seguidos</dt><dd>${v.seq}</dd><dt>Turmas</dt><dd>${g.length}</dd>${e.troca ? `<dt>Descanso na troca</dt><dd>${e.troca}</dd>` : ""}</dl>
       <div style="overflow-x:auto">${mini}</div><div class="nt">${esc(e.nota)}</div></div>`;
   };
-  $("#cardsEsc").innerHTML = HOJE_ESC.map(e => carta(e, true)).join("") + D.escalas.map(e => carta(e, false)).join("");
+  $("#cardsEsc").innerHTML = HOJE_ESC.map(e => carta(e, true)).join("") + D.escalas.map(e => carta(e, false) + (e.id === "6x2" ? carta(TROCA_6X2, false) : "")).join("");
 }
 
 /* ---------- painel do departamento ---------- */
@@ -1468,7 +1483,7 @@ function listaMf() {
 function gradeMf(e) {
   // só de dia nas escalas de 12 h: ficam só as turmas do plantão de dia
   const v = gr(e), dia = e.turnos === 2 && S.mf && S.mf.nt === 1, linhas = v.grade.map((l, i) => [l, e.rotulos[i]]).filter(([, r]) => !dia || !/noite/.test(r));
-  $("#mfGt").textContent = `Escala ${e.curto} · ${linhas.length} turmas · ${v.dom} domingos de folga a cada ${v.sem} semanas · no máximo ${v.seq} ${v.seq === 1 ? "dia seguido" : "dias seguidos"}`;
+  $("#mfGt").textContent = `Escala ${e.curto} · ${linhas.length} turmas · ${e.domTxt ? "domingos de folga: " + e.domTxt : `${v.dom} domingos de folga a cada ${v.sem} semanas`} · no máximo ${v.seq} ${v.seq === 1 ? "dia seguido" : "dias seguidos"}`;
   $("#mfTg").innerHTML = e.folgas ? togFolga() : "";
   const dias = v.grade[0].length, DS = "STQQSSD";
   let g = `<thead><tr><th style="background:transparent"></th>`;
@@ -1736,7 +1751,7 @@ $("#impEsc").addEventListener("click", abreSel);
 /* ---------- liga tudo ---------- */
 /* ---------- resumo para a diretoria: como fica o quadro ----------
    uma coluna por área (oficina, frota, ADM, rural) com a escala e as pessoas de cada departamento, hoje e com a escala */
-const ESC_CURTO = { "5x2": "5x2 rot.", "4x2": "4x2 8 h", "12x36": "12x36", "3x3": "3x3", "4x2_12": "4x2 12 h", "2x1_12": "2x1 12 h" };
+const ESC_CURTO = { "5x2": "5x2 rot.", "4x2": "4x2 8 h", "12x36": "12x36", "3x3": "3x3", "4x2_12": "4x2 12 h", "2x1_12": "2x1 12 h", "6x2": "6x2 8 h", "4x3_12": "4x3 12 h" };
 const pctTxt = (v, base) => base && Math.abs(v) > 0.05 ? `${v > 0 ? "+" : "−"}${fmt(Math.abs(v) / base * 100, 1)}%` : "";
 const etq = id => id === "dia" ? `<span class="et" style="background:#8A93A6">5x2 dia</span>` : id === "adm" ? `<span class="et" style="background:#8A93A6">ADM 5x2</span>`
   : `<span class="et" style="background:${COR[id]}${id === "12x36" ? ";color:#12224A" : ""}">${ESC_CURTO[id] || ESC[id].curto}</span>`;

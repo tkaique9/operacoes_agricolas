@@ -165,6 +165,15 @@ CENARIOS_DEP = [
      "h_trab": 10.0, "he_dia": 2.0, "turmas": 3, "parada": 4.0, "risco": "Alto",
      "horario": "07:00–19:00 (intervalo 12:00–14:00) e 19:00–07:00 (intervalo 00:00–02:00): 10 h de trabalho",
      "obs": "2 plantões de 12 h e 1 folga, 8 h normais + 2 h extras; máquina para no intervalo (09/11/2026)"},
+    # 08/12/2026: 6x2 de 8 h e 4x3 de 12 h, para comparar
+    {"id": "6x2", "nome": "6x2 · 3 turnos de 8 h", "curto": "6x2 de 8 h", "turnos": 3, "trab": 6, "ciclo": 8,
+     "h_trab": OITO, "turmas": 4, "parada": 1.5, "risco": "Fora da lei",
+     "horario": "Mesmos horários de hoje: 07:00–15:20 · 15:00–23:20 · 23:00–07:20",
+     "obs": "6 dias e 2 de folga: 1,75 folga por semana, abaixo das 2 da EC 141"},
+    {"id": "4x3_12", "nome": "4x3 · 12 h com 2 h de intervalo", "curto": "4x3 de 12 h", "turnos": 2, "trab": 4,
+     "ciclo": 7, "h_trab": 10.0, "turmas": 2, "parada": 4.0, "risco": "Alto",
+     "horario": "07:00–19:00 (intervalo 12:00–14:00) e 19:00–07:00 (intervalo 00:00–02:00): 10 h de trabalho",
+     "obs": "4 plantões e 3 folgas fixas: 40 h por semana, as 2 h acima de 8 compensadas na semana; máquina para no intervalo"},
 ]
 for c in CENARIOS + CENARIOS_DEP:
     c.setdefault("he_dia", 0.0)
@@ -249,7 +258,18 @@ def modelo_2x1_12():
     return [["T" if (d + t % 3) % 3 < 2 else "F" for d in range(21)] for t in range(6)]
 
 
-MODELOS_DEP = {"2x1_12": modelo_2x1_12}
+def modelo_6x2():
+    """4 turmas por turno, 6 dias e 2 de folga: todo dia folga 1 das 4; o ciclo de 8 dias fecha em 8 semanas."""
+    return [["T" if (d + 2 * t) % 8 < 6 else "F" for d in range(56)] for t in range(4)]
+
+
+def modelo_4x3_12():
+    """A e C (dia e noite) de segunda a quinta, B e D de quinta a domingo: 4 plantões e 3 folgas sempre nos mesmos
+    dias; na quinta as 2 turmas do turno trabalham."""
+    return [["T" if (d % 7 < 4) == (t % 2 == 0) or d % 7 == 3 else "F" for d in range(14)] for t in range(4)]
+
+
+MODELOS_DEP = {"2x1_12": modelo_2x1_12, "6x2": modelo_6x2, "4x3_12": modelo_4x3_12}
 
 
 def modelo_4x2_12():

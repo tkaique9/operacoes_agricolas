@@ -28,13 +28,24 @@ NOTA_OF = {
               "contadas (8 h + 2 h extras é o teto). Só vale com norma coletiva que troque a hora reduzida por adicional maior, "
               "com a prorrogação de 2 h e a licença em atividade insalubre. No intervalo de 2 h de cada turno não há folguista: a frota fica parada.",
     "2x1_12": "Risco alto: 2 plantões de 12 h e 1 folga, com 10 h de trabalho e 2 h de intervalo por turno (8 h + 2 h extras, no teto da CLT art. 59): 46h40 por semana (37h20 + 9h20 extras). No intervalo não há folguista: a frota fica parada as 2 h, como na 4x2 de 12 h. Mesmo quadro da 4x2 de 12 h: 3 pessoas por posto 24 h. Só vale com norma coletiva (prorrogação de 2 h, hora noturna e licença em atividade insalubre).",
+    "6x2": "Fora da lei: 6 dias de trabalho e 2 de folga dão 1,75 folga por semana, e a EC 141 pede 2 a partir de "
+           "15/12/2026; na semana com 6 dias são 47 h, e a média de 41h08 passa das 40 h de dez/2027. Mesmos 3 turnos e "
+           "horários de hoje, 4 turmas por turno: 4 pessoas por posto 24 h. Fica só para comparar e nunca entra na sugerida.",
+    "4x3_12": "Risco alto, como a 4x2 de 12 h: 4 plantões com 10 h de trabalho e 2 h de intervalo e 3 folgas sempre nos "
+              "mesmos dias. São 40 h por semana: as 2 h acima de 8 por plantão ficam compensadas na semana, com norma "
+              "coletiva (CLT art. 59, até 10 h por dia); na noite, com a hora reduzida, passa de 10 h contadas. B e D nunca "
+              "folgam no domingo: as turmas têm de trocar de tempos em tempos. Na quinta as 2 turmas do turno trabalham; "
+              "com 4 postos, 7 turmas cobrem sem sobra (3,5 por posto 24 h). No intervalo a frota fica parada.",
 }
 ROTULOS_GRADE = {
     "5x2": [f"Turma {x}" for x in "ABCDEFG"], "4x2": [f"Turma {x}" for x in "ABC"],
     "12x36": ["A · dia", "B · dia", "C · noite", "D · noite"], "3x3": ["A · dia", "B · dia", "C · noite", "D · noite"],
     "4x2_12": ["A · dia", "B · dia", "C · dia", "D · noite", "E · noite", "F · noite"],
     "2x1_12": ["A · dia", "B · dia", "C · dia", "D · noite", "E · noite", "F · noite"],
+    "6x2": [f"Turma {x}" for x in "ABCD"], "4x3_12": ["A · dia", "B · dia", "C · noite", "D · noite"],
 }
+# domingos de folga em texto quando a conta da grade engana: na 4x3 as folgas são fixas
+DOM_TXT = {"4x3_12": "A e C todos; B e D nenhum"}
 NOMES = {  # nomes como a diretoria lê (a planilha vem sem acento)
     "102.001.001": "Gerência da Oficina", "102.001.011": "Planejamento e Controle de Manutenção",
     "102.001.012": "Laboratório de Óleo", "102.001.013": "Serviços Gerais", "102.002.002": "Borracharia",
@@ -106,11 +117,13 @@ def dados():
     cen = {c["id"]: c for c in A["cenarios"]}
     escalas = []
     for cid in oficina.SUGS:
-        c = cen.get(cid) or analise.CEN_DEP[cid]   # a 2x1 de 12 h não está no analise.json
+        c = cen.get(cid) or analise.CEN_DEP[cid]   # a 2x1, a 6x2 e a 4x3 não estão no analise.json
         g = A["modelo_" + cid]["grade"] if "modelo_" + cid in A else analise.MODELOS_DEP[cid]()
         e = {"id": cid, "nome": c["nome"], "curto": c["curto"], "turnos": c["turnos"], "trab": c["trab"],
              "ciclo": c["ciclo"], "h_sem": c["h_sem"], "he_sem": c["he_sem"], "folgas_sem": c["folgas_sem"],
              "horario": c["horario"], "risco": oficina.RISCO_OF[cid], "nota": NOTA_OF[cid], "rotulos": ROTULOS_GRADE[cid]}
+        if cid in DOM_TXT:
+            e["domTxt"] = DOM_TXT[cid]
         if cid == "5x2":  # folga separada na página; a junta fica para comparar (a quantidade de gente é a mesma)
             e["folgas"] = {"separada": resumo_grade(analise.modelo_5x2_desenc()), "junta": resumo_grade(g)}
             g = e["folgas"]["separada"]["grade"]
